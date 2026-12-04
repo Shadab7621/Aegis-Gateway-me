@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aegis-architecture-title aegis-architecture-desc" id="aegis-architecture-root">
+<svg viewBox="0 0 680 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aegis-architecture-title aegis-architecture-desc" id="aegis-architecture-root">
         <title id="aegis-architecture-title">Aegis Gateway architecture</title>
         <desc id="aegis-architecture-desc">An AI agent's tool call passes a regex layer, an LLM-backed analysis layer and a risk gate inside the Aegis proxy, is logged to Supabase, and risky calls are held until a SecOps operator resolves them from the dashboard.</desc>
         <defs>
@@ -27,151 +27,151 @@
         <rect width="100%" height="100%" fill="url(#aegis-architecture-dots)" opacity="0.55"/>
 
         <!-- Zone: Aegis proxy (drawn before arrows and nodes) -->
-        <rect x="208" y="136" width="576" height="120" rx="8"
+        <rect x="48" y="144" width="208" height="328" rx="8"
               fill="#2d3142" stroke="#2d3142" stroke-width="0.8" fill-opacity="0.02" stroke-opacity="0.10"/>
-        <rect x="436" y="140" width="120" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="496" y="149" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace"
+        <rect x="132" y="148" width="120" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="192" y="157" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace"
               text-anchor="middle" letter-spacing="0.14em">AEGIS PROXY · RENDER</text>
 
         <!-- Arrows first (behind boxes) -->
         <!-- Agent -> Regex -->
-        <line x1="168" y1="200" x2="232" y2="200" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow-link)"/>
+        <line x1="112" y1="136" x2="112" y2="176" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow-link)"/>
         <!-- Regex -> AI -->
-        <line x1="360" y1="200" x2="424" y2="200" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
+        <line x1="152" y1="240" x2="152" y2="280" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
         <!-- AI -> Gate -->
-        <line x1="552" y1="200" x2="616" y2="200" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
+        <line x1="152" y1="344" x2="152" y2="384" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
         <!-- AI -> LLM provider -->
-        <line x1="488" y1="232" x2="488" y2="328" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow-link)"/>
+        <line x1="232" y1="312" x2="448" y2="312" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow-link)"/>
         <!-- Gate -> Supabase -->
-        <line x1="688" y1="232" x2="688" y2="328" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
+        <line x1="152" y1="448" x2="152" y2="488" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
         <!-- Supabase -> Dashboard -->
-        <line x1="760" y1="360" x2="832" y2="360" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
+        <line x1="232" y1="520" x2="448" y2="520" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
         <!-- Dashboard -> Gate (human release, focal) -->
-        <path d="M 896,328 V 216 Q 896,208 888,208 H 760"
+        <path d="M 528,488 V 424 Q 528,416 520,416 H 232"
               fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#aegis-architecture-arrow-accent)"/>
         <!-- SecOps -> Dashboard -->
-        <line x1="896" y1="456" x2="896" y2="392" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
+        <line x1="528" y1="592" x2="528" y2="552" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
         <!-- Gate -> Agent (dashed return) -->
-        <path d="M 688,168 V 132 Q 688,124 680,124 H 112 Q 104,124 104,132 V 168"
+        <path d="M 72,416 H 32 Q 24,416 24,408 V 112 Q 24,104 32,104 H 72"
               fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#aegis-architecture-arrow)"/>
 
         <!-- Arrow labels -->
-        <rect x="184" y="180" width="32" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="200" y="189" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RPC</text>
+        <rect x="72" y="150" width="32" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="88" y="159" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RPC</text>
 
-        <rect x="372" y="180" width="40" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="392" y="189" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SCORE</text>
+        <rect x="104" y="254" width="40" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="124" y="263" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SCORE</text>
 
-        <rect x="568" y="180" width="32" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="584" y="189" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RISK</text>
+        <rect x="112" y="358" width="32" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="128" y="367" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RISK</text>
 
-        <rect x="496" y="268" width="56" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="524" y="277" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LLM CALL</text>
+        <rect x="312" y="292" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="340" y="301" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LLM CALL</text>
 
-        <rect x="696" y="268" width="60" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="726" y="277" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUDIT LOG</text>
+        <rect x="84" y="462" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="114" y="471" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUDIT LOG</text>
 
-        <rect x="780" y="340" width="32" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="796" y="349" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
+        <rect x="324" y="500" width="32" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="340" y="509" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIVE</text>
 
-        <rect x="812" y="188" width="48" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="836" y="197" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RESOLVE</text>
+        <rect x="356" y="396" width="48" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="380" y="405" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RESOLVE</text>
 
-        <rect x="812" y="418" width="76" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="850" y="427" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">APPROVE/DENY</text>
+        <rect x="444" y="566" width="76" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="482" y="575" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">APPROVE/DENY</text>
 
-        <rect x="372" y="104" width="56" height="12" rx="2" fill="#f5f5f5"/>
-        <text x="400" y="113" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RESPONSE</text>
+        <rect x="32" y="250" width="56" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="60" y="259" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RESPONSE</text>
 
         <!-- Node: AI Agent (external) -->
-        <rect x="40" y="168" width="128" height="64" rx="6" fill="#f5f5f5"/>
-        <rect x="40" y="168" width="128" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
-        <rect x="48" y="176" width="28" height="12" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8" stroke-opacity="0.40"/>
-        <text x="62" y="185" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
-        <text x="104" y="204" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">AI Agent</text>
-        <text x="104" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tool calls · HTTP</text>
+        <rect x="72" y="72" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="72" y="72" width="160" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <rect x="80" y="80" width="28" height="12" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="94" y="89" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+        <text x="152" y="108" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">AI Agent</text>
+        <text x="152" y="124" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tool calls · HTTP</text>
 
         <!-- Node: Regex layer -->
-        <rect x="232" y="168" width="128" height="64" rx="6" fill="#f5f5f5"/>
-        <rect x="232" y="168" width="128" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <rect x="240" y="176" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
-        <text x="254" y="185" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">L1</text>
-        <text x="296" y="204" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Regex layer</text>
-        <text x="296" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">16 patterns · &lt;1ms</text>
+        <rect x="72" y="176" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="72" y="176" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="80" y="184" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="94" y="193" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">L1</text>
+        <text x="152" y="212" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Regex layer</text>
+        <text x="152" y="228" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">16 patterns · &lt;1ms</text>
 
         <!-- Node: AI analysis -->
-        <rect x="424" y="168" width="128" height="64" rx="6" fill="#f5f5f5"/>
-        <rect x="424" y="168" width="128" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <rect x="432" y="176" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
-        <text x="446" y="185" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">L2</text>
-        <text x="488" y="204" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">AI analysis</text>
-        <text x="488" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">severity 0–3</text>
+        <rect x="72" y="280" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="72" y="280" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="80" y="288" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="94" y="297" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">L2</text>
+        <text x="152" y="316" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">AI analysis</text>
+        <text x="152" y="332" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">severity 0–3</text>
 
         <!-- Node: Risk gate (focal) -->
-        <rect x="616" y="168" width="144" height="64" rx="6" fill="#f5f5f5"/>
-        <rect x="616" y="168" width="144" height="64" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
-        <rect x="624" y="176" width="32" height="12" rx="2" fill="none" stroke="#bf4520" stroke-width="0.8" stroke-opacity="0.50"/>
-        <text x="640" y="185" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GATE</text>
-        <text x="688" y="204" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Risk gate</text>
-        <text x="688" y="220" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">pass · flag · hold</text>
+        <rect x="72" y="384" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="72" y="384" width="160" height="64" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <rect x="80" y="392" width="32" height="12" rx="2" fill="none" stroke="#bf4520" stroke-width="0.8" stroke-opacity="0.50"/>
+        <text x="96" y="401" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GATE</text>
+        <text x="152" y="420" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Risk gate</text>
+        <text x="152" y="436" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">pass · flag · hold</text>
 
         <!-- Node: LLM provider (external) -->
-        <rect x="424" y="328" width="128" height="64" rx="6" fill="#f5f5f5"/>
-        <rect x="424" y="328" width="128" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
-        <rect x="432" y="336" width="28" height="12" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8" stroke-opacity="0.40"/>
-        <text x="446" y="345" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
-        <text x="488" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">LLM provider</text>
-        <text x="488" y="380" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Groq / Gemini</text>
+        <rect x="448" y="280" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="448" y="280" width="160" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <rect x="456" y="288" width="28" height="12" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="470" y="297" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+        <text x="528" y="316" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">LLM provider</text>
+        <text x="528" y="332" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Groq / Gemini</text>
 
         <!-- Node: Supabase (store) -->
-        <rect x="616" y="328" width="144" height="64" rx="6" fill="#f5f5f5"/>
-        <rect x="616" y="328" width="144" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
-        <rect x="624" y="336" width="28" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-width="0.8" stroke-opacity="0.50"/>
-        <text x="638" y="345" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
-        <text x="688" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Supabase</text>
-        <text x="688" y="380" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Postgres · audit log</text>
+        <rect x="72" y="488" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="72" y="488" width="160" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="80" y="496" width="28" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-width="0.8" stroke-opacity="0.50"/>
+        <text x="94" y="505" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
+        <text x="152" y="524" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Supabase</text>
+        <text x="152" y="540" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Postgres · audit log</text>
 
         <!-- Node: Dashboard -->
-        <rect x="832" y="328" width="128" height="64" rx="6" fill="#f5f5f5"/>
-        <rect x="832" y="328" width="128" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <rect x="840" y="336" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
-        <text x="854" y="345" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">UI</text>
-        <text x="896" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Dashboard</text>
-        <text x="896" y="380" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Next.js · Vercel</text>
+        <rect x="448" y="488" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="448" y="488" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="456" y="496" width="28" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="470" y="505" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">UI</text>
+        <text x="528" y="524" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Dashboard</text>
+        <text x="528" y="540" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Next.js · Vercel</text>
 
         <!-- Node: SecOps (external) -->
-        <rect x="832" y="456" width="128" height="64" rx="6" fill="#f5f5f5"/>
-        <rect x="832" y="456" width="128" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
-        <rect x="840" y="464" width="32" height="12" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8" stroke-opacity="0.40"/>
-        <text x="856" y="473" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
-        <text x="896" y="492" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SecOps</text>
-        <text x="896" y="508" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">human review</text>
+        <rect x="448" y="592" width="160" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="448" y="592" width="160" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <rect x="456" y="600" width="32" height="12" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="472" y="609" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+        <text x="528" y="628" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SecOps</text>
+        <text x="528" y="644" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">human review</text>
 
         <!-- Legend strip -->
-        <line x1="40" y1="548" x2="960" y2="548" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
-        <text x="40" y="564" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+        <line x1="40" y1="688" x2="640" y2="688" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="40" y="704" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
 
-        <rect x="40" y="572" width="14" height="10" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
-        <text x="60" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Focal / gate</text>
+        <rect x="40" y="716" width="14" height="10" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="60" y="724" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Focal / gate</text>
 
-        <rect x="148" y="572" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
-        <text x="168" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Service</text>
+        <rect x="200" y="716" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="220" y="724" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Service</text>
 
-        <rect x="244" y="572" width="14" height="10" rx="2" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
-        <text x="264" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Store</text>
+        <rect x="320" y="716" width="14" height="10" rx="2" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <text x="340" y="724" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Store</text>
 
-        <rect x="332" y="572" width="14" height="10" rx="2" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
-        <text x="352" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">External</text>
+        <rect x="440" y="716" width="14" height="10" rx="2" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="460" y="724" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">External</text>
 
-        <line x1="448" y1="578" x2="476" y2="578" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow-link)"/>
-        <text x="484" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">HTTP call</text>
+        <line x1="40" y1="746" x2="68" y2="746" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow-link)"/>
+        <text x="76" y="748" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">HTTP call</text>
 
-        <line x1="568" y1="578" x2="596" y2="578" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
-        <text x="604" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Data flow</text>
+        <line x1="200" y1="746" x2="228" y2="746" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#aegis-architecture-arrow)"/>
+        <text x="236" y="748" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Data flow</text>
 
-        <line x1="692" y1="578" x2="720" y2="578" stroke="#bf4520" stroke-width="1.4" marker-end="url(#aegis-architecture-arrow-accent)"/>
-        <text x="728" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Human release</text>
+        <line x1="340" y1="746" x2="368" y2="746" stroke="#bf4520" stroke-width="1.4" marker-end="url(#aegis-architecture-arrow-accent)"/>
+        <text x="376" y="748" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Human release</text>
 
-        <line x1="824" y1="578" x2="852" y2="578" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#aegis-architecture-arrow)"/>
-        <text x="860" y="580" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Response</text>
+        <line x1="520" y1="746" x2="548" y2="746" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#aegis-architecture-arrow)"/>
+        <text x="556" y="748" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Response</text>
       </svg>

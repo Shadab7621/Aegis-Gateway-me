@@ -57,6 +57,8 @@ AI Agent  ──► POST /rpc ──► Aegis Gateway ──► Supabase (audit 
 
 ## Architecture
 
+![Aegis Gateway architecture diagram](docs/architecture.svg)
+
 ```
 ┌─────────────────┐     HTTPS      ┌─────────────────────┐
 │  Vercel         │◄──────────────►│  Render             │

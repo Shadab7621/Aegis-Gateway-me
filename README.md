@@ -18,32 +18,14 @@ LLMs are manipulable. A well-crafted user message can override an agent's own in
 
 ## How It Works
 
-```
-AI Agent  ──► POST /rpc ──► Aegis Gateway ──► Supabase (audit log)
-                                │
-                    ┌───────────▼──────────────┐
-                    │  Layer 1: Regex Heuristics│  < 1ms
-                    │  16 threat patterns       │
-                    │  path traversal, SQLi,    │
-                    │  command injection, recon │
-                    └───────────┬──────────────┘
-                                │ score < 1.0
-                    ┌───────────▼──────────────┐
-                    │  Layer 2: AI Analysis     │  Groq / Gemini
-                    │  Severity 0–3 scale       │
-                    │  Calibrated with examples │
-                    │  Catches paraphrased      │
-                    │  attacks regex can't see  │
-                    └───────────┬──────────────┘
-                                │
-                    ┌───────────▼──────────────┐
-                    │  Risk Gate               │
-                    │                          │
-                    │  0.0–0.59 → COMPLETED ✅ │  Pass through instantly
-                    │  0.6–0.99 → FLAGGED  ⚠️  │  Log to audit trail
-                    │  1.0      → BLOCKED  🚫  │  Hold for human review
-                    └──────────────────────────┘
-```
+The agent sends each tool call to `POST /rpc`. Aegis screens it in two layers, applies a risk gate, and writes the decision to the Supabase audit log. See the diagram under [Architecture](#architecture).
+
+1. **Layer 1 — Regex heuristics** (under 1 ms). 16 threat patterns covering path traversal, SQL injection, command injection and recon. If the score reaches 1.0 here, the call goes straight to the risk gate.
+2. **Layer 2 — AI analysis** (Groq, with Gemini as fallback). The model returns a calibrated severity from 0 to 3 and catches paraphrased attacks that regex can't see.
+3. **Risk gate.** The combined score decides the outcome:
+   - **0.0 – 0.59 → `COMPLETED`** — passes through instantly.
+   - **0.6 – 0.99 → `FLAGGED`** — allowed through and logged to the audit trail.
+   - **1.0 → `BLOCKED`** — held for human review until SecOps approves or denies it in the dashboard.
 
 ### Key Design Decisions
 
@@ -58,25 +40,6 @@ AI Agent  ──► POST /rpc ──► Aegis Gateway ──► Supabase (audit 
 ## Architecture
 
 ![Aegis Gateway architecture diagram](docs/architecture.svg)
-
-```
-┌─────────────────┐     HTTPS      ┌─────────────────────┐
-│  Vercel         │◄──────────────►│  Render             │
-│  Next.js 14     │                │  Node.js Proxy      │
-│  Dashboard UI   │                │  proxy/server.ts    │
-│  Realtime feed  │                │  PORT: env-injected │
-└────────┬────────┘                └──────────┬──────────┘
-         │                                    │
-         │    Supabase Realtime               │  service_role
-         └────────────────────────────────────►
-                                    ┌──────────▼──────────┐
-                                    │  Supabase           │
-                                    │  PostgreSQL         │
-                                    │  tool_calls         │
-                                    │  approval_requests  │
-                                    │  audit_logs         │
-                                    └─────────────────────┘
-```
 
 **Frontend** — Next.js 14, TypeScript, Tailwind CSS v4, Framer Motion, Monaco Editor, deployed on Vercel.
 
